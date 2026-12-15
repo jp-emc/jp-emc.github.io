@@ -45,9 +45,9 @@ function aggLogs(logs){
 // ---------- router ----------
 export async function renderTeacher(root, path, profile){
   T.profile = profile;
-  const seg = path.split('/').filter(Boolean);
-  const page = seg[1] || '';
-  const arg = seg[2];
+  const seg = path.split('/').filter(Boolean); // path = '/bank' → ['bank']; '/t' → ['t']
+  const page = (page0 => page0==='t' ? '' : page0)(seg[0] || '');
+  const arg = seg[1];
   if(page === 'live' && arg) return await renderLiveConsole(root, arg);
   switch(page){
     case '':        return await dash(root);

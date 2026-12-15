@@ -5,8 +5,8 @@ import { sb } from '../db.js';
 import { esc, qs, qsa, toast, modal, confirmBox, fmtDate, avatar, ROLE_VI, STATUS_VI } from '../ui.js';
 
 export async function renderAdmin(root, path, profile){
-  const seg = path.split('/').filter(Boolean);
-  const page = seg[1] || '';
+  const seg = path.split('/').filter(Boolean); // path = '/classes' → ['classes']; '/a' → ['a']
+  const page = (page0 => page0==='a' ? '' : page0)(seg[0] || '');
   if(page === 'classes') return await classesView(root);
   return await mainView(root, profile);
 }

@@ -126,6 +126,7 @@ function buildShell(hash){
           <div class="nm">${esc(p.full_name || p.email)}<div class="rl">${ROLE_VI[p.role]}</div></div>
           <button class="btn-xs btn-o" id="out" title="Đăng xuất">⎋</button></div>
       </aside>
+      <div class="side-mask" id="sideMask"></div>
       <div><div class="topbar">
         <button class="burger btn-o btn-sm" id="burger">☰</button>
         <span class="crumb" id="crumb"></span>
@@ -134,9 +135,12 @@ function buildShell(hash){
       </div>
       <main class="main" id="view"></main></div>
     </div>`;
+    const closeSide = ()=>qs('.side')?.classList.remove('open');
+    qs('#sideMask').onclick = closeSide;
     qs('#out').onclick = async ()=>{ await signOut(); location.reload(); };
     qs('#burger').onclick = ()=>qs('.side').classList.toggle('open');
     qs('#bell').onclick = showNotifications;
+    qs('#nav').addEventListener('click', e=>{ if(e.target.closest('a')) closeSide(); });
   }
   // nav active — chỉ 1 mục sáng: ưu tiên khớp dài nhất (mục con đè mục cha)
   const navEl = qs('#nav');

@@ -55,9 +55,9 @@ async function loadExercises(ids){
 // ================== ROUTER ==================
 export async function renderStudent(root, path, profile){
   S = { profile };
-  const seg = path.split('/').filter(Boolean); // ['s', ...]
-  const page = seg[1] || '';
-  const arg = seg[2];
+  const seg = path.split('/').filter(Boolean); // path = '/btvn/123' → ['btvn','123']; '/s' → ['s']
+  const page = (page0 => page0==='s' ? '' : page0)(seg[0] || '');
+  const arg = seg[1];
   switch(page){
     case '':            return await dash(root);
     case 'btvn':        return arg ? await player(root, arg) : await btvnList(root);

@@ -250,6 +250,8 @@ label.f{display:block;font-size:12.5px;font-weight:600;color:var(--ink2);margin:
   .shell{grid-template-columns:1fr}
   .side{position:fixed;z-index:60;width:250px;transform:translateX(-100%);transition:transform .2s}
   .side.open{transform:none}
+  .side-mask{position:fixed;inset:0;background:rgba(30,25,18,.45);z-index:55;opacity:0;pointer-events:none;transition:opacity .2s}
+  .side.open ~ .side-mask, .side-mask.show{opacity:1;pointer-events:auto}
   .burger{display:inline-flex}
   .g4{grid-template-columns:repeat(2,1fr)}
   .g3{grid-template-columns:repeat(2,1fr)}
