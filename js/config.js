@@ -6,5 +6,5 @@
 // 4) Dán vào 2 dòng dưới đây rồi deploy lên GitHub Pages
 // ============================================================
 // Không ghi đè nếu đã có giá trị (giữ được cấu hình qua biến môi trường khi test)
-globalThis.SUPABASE_URL = globalThis.SUPABASE_URL || '';       // ví dụ: https://abcdxyz.supabase.co
-globalThis.SUPABASE_ANON_KEY = globalThis.SUPABASE_ANON_KEY || '';  // ví dụ: eyJhbGciOiJIUzI1NiIs...
+globalThis.SUPABASE_URL = globalThis.SUPABASE_URL || 'https://zpoeorfzdxynljnzhoot.supabase.co';
+globalThis.SUPABASE_ANON_KEY = globalThis.SUPABASE_ANON_KEY || 'sb_publishable_RXwcU0RIMjQZMsir4rIF0w_1Z-81DTQ';
