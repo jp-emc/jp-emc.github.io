@@ -677,7 +677,6 @@ async function calendarView(root){
     p.class_id ? sb.from('sessions').select('*, lessons(number,title)').eq('class_id', p.class_id) : { data: [] },
     p.class_id ? sb.from('assignments').select('*').eq('class_id', p.class_id).not('due_at','is',null) : { data: [] }
   ]);
-  draw();
   function draw(){
     const first = new Date(y, m, 1);
     const days = new Date(y, m+1, 0).getDate();
