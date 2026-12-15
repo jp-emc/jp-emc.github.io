@@ -138,11 +138,17 @@ function buildShell(hash){
     qs('#burger').onclick = ()=>qs('.side').classList.toggle('open');
     qs('#bell').onclick = showNotifications;
   }
-  // nav active
+  // nav active — chỉ 1 mục sáng: ưu tiên khớp dài nhất (mục con đè mục cha)
   const navEl = qs('#nav');
-  if(navEl) navEl.innerHTML = nav.map(([href, ic, label])=>
-    `<a href="${href}" class="${hash===href || (href!=='#/'+key && hash.startsWith(href))?'on':''}">
-      <span class="ic">${ic}</span>${label}</a>`).join('');
+  if(navEl){
+    const best = nav.reduce((acc,[href])=>{
+      const hit = hash===href || hash.startsWith(href + '/');
+      return hit && (!acc || href.length > acc.length) ? href : acc;
+    }, null) || (nav.some(([href])=>href==='#/'+key) ? null : nav[0]?.[0]);
+    navEl.innerHTML = nav.map(([href, ic, label])=>
+      `<a href="${href}" class="${href===best?'on':''}">
+        <span class="ic">${ic}</span>${label}</a>`).join('');
+  }
   crumb(hash);
 }
 function crumb(hash){
